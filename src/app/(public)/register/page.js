@@ -1,15 +1,20 @@
-import ContentPage from "@/components/shared/ContentPage";
+import AuthPanel from "@/components/auth/AuthPanel";
+import RegisterForm from "@/components/auth/RegisterForm";
 
 export const metadata = {
-    title: "Register",
+    title: "Create Account",
+    description:
+        "Join OwnlineMart and discover exceptional digital products from independent creators.",
 };
 
 const RegisterPage = () => {
     return (
-        <ContentPage
-            title="Join OwnlineMart."
-            description="Account registration will be available once our authentication system is connected."
-        />
+        <AuthPanel
+            title="Create your account."
+            description="Find your next creative resource and become part of our digital marketplace."
+        >
+            <RegisterForm />
+        </AuthPanel>
     );
 };
 
