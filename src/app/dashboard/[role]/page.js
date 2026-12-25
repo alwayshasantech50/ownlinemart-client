@@ -5,6 +5,7 @@ import { LayoutDashboard, ArrowLeft } from "lucide-react";
 import Logo from "@/components/shared/Logo";
 import LogoutButton from "@/components/auth/LogoutButton";
 
+import AccountAccessCheck from "@/components/auth/AccountAccessCheck";
 import { getServerSession } from "@/lib/get-server-session";
 import { dashboardRoles } from "@/lib/auth-navigation";
 
@@ -63,6 +64,8 @@ const DashboardRolePage = async ({ params }) => {
                         dashboard features will be available once we build
                         your marketplace workspace.
                     </p>
+
+                    <AccountAccessCheck />
 
                     <Link
                         href="/"
