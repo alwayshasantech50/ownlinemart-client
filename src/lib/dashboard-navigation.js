@@ -140,6 +140,13 @@ export const dashboardNavigation = {
         ),
         createLink(
             "admin",
+            "categories",
+            "Categories",
+            "products",
+            "Manage marketplace product categories."
+        ),
+        createLink(
+            "admin",
             "orders",
             "All Orders",
             "sales",
