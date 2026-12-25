@@ -4,7 +4,12 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { Layers } from "lucide-react";
 
-const AuthPanel = ({ title, description, children }) => {
+const AuthPanel = ({
+  eyebrow = "Join OwnlineMart",
+  title,
+  description,
+  children,
+}) => {
   const reduceMotion = useReducedMotion();
 
   return (
@@ -48,7 +53,7 @@ const AuthPanel = ({ title, description, children }) => {
 
         <div className="flex flex-col justify-center px-6 py-10 sm:p-12">
           <p className="text-xs font-bold uppercase tracking-widest text-primary">
-            Join OwnlineMart
+            {eyebrow}
           </p>
 
           <h1 className="mt-3 text-3xl font-extrabold tracking-tight">

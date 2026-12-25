@@ -9,8 +9,10 @@ import { ArrowRight, Eye, EyeOff, LoaderCircle } from "lucide-react";
 
 import { authClient } from "@/lib/auth-client";
 
-const RegisterForm = () => {
+const RegisterForm = ({ destination = "/dashboard" }) => {
   const router = useRouter();
+
+  const loginHref = `/login?next=${encodeURIComponent(destination)}`;
 
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -85,7 +87,7 @@ const RegisterForm = () => {
 
       toast.success("Registration submitted! Please log in.");
 
-      router.replace("/login");
+      router.replace(loginHref);
     } catch {
       showError("Registration failed. Please try again.");
     } finally {
@@ -244,7 +246,10 @@ const RegisterForm = () => {
 
       <p className="border-t border-base-300 pt-5 text-center text-sm">
         Already have an account?{" "}
-        <Link href="/login" className="font-bold text-primary hover:underline">
+        <Link
+          href={loginHref}
+          className="font-bold text-primary hover:underline"
+        >
           Log in
         </Link>
       </p>
