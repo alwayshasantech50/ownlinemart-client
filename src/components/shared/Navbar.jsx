@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+import AuthActions from "@/components/auth/AuthActions";
 import Logo from "./Logo";
 
 const navigation = [
@@ -61,14 +62,7 @@ const Navbar = () => {
 
         {/* Desktop authentication links */}
         <div className="hidden items-center gap-3 lg:flex">
-          <Link href="/login" className="btn btn-ghost">
-            Login
-          </Link>
-
-          <Link href="/register" className="btn btn-primary gap-2 px-5">
-            Register
-            <ArrowUpRight size={17} aria-hidden="true" />
-          </Link>
+          <AuthActions />
         </div>
 
         {/* Mobile menu button */}
@@ -112,21 +106,7 @@ const Navbar = () => {
           ))}
 
           <div className="grid grid-cols-2 gap-3 border-t border-base-300 pt-5">
-            <Link
-              href="/login"
-              onClick={() => setMenuOpen(false)}
-              className="btn btn-outline"
-            >
-              Login
-            </Link>
-
-            <Link
-              href="/register"
-              onClick={() => setMenuOpen(false)}
-              className="btn btn-primary"
-            >
-              Register
-            </Link>
+            <AuthActions mobile onNavigate={() => setMenuOpen(false)} />
           </div>
         </nav>
       </div>
