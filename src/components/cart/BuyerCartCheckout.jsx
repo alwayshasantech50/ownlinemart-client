@@ -27,6 +27,8 @@ import {
 
 import SSLCheckoutForm from "./SSLCheckoutForm";
 
+import ActiveCheckoutNotice from "./ActiveCheckoutNotice";
+
 const OrderSummary = ({ summary, isCheckout, canContinue }) => {
   return (
     <aside className="h-fit rounded-2xl border border-base-300 bg-base-100 p-6 lg:sticky lg:top-24">
@@ -238,6 +240,8 @@ const BuyerCartCheckout = ({ mode = "cart", directProductId = null }) => {
             : `${items.length} product(s) available in your cart.`}
         </p>
       </header>
+
+      <ActiveCheckoutNotice />
 
       {unavailableIds.length > 0 && (
         <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
