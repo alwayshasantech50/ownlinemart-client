@@ -25,6 +25,8 @@ import {
   removeBuyerCartItems,
 } from "@/lib/buyer-cart";
 
+import SSLCheckoutForm from "./SSLCheckoutForm";
+
 const OrderSummary = ({ summary, isCheckout, canContinue }) => {
   return (
     <aside className="h-fit rounded-2xl border border-base-300 bg-base-100 p-6 lg:sticky lg:top-24">
@@ -67,13 +69,6 @@ const OrderSummary = ({ summary, isCheckout, canContinue }) => {
           Proceed to checkout
           <ArrowRight size={18} />
         </Link>
-      )}
-
-      {isCheckout && canContinue && (
-        <div className="mt-6 rounded-xl bg-violet-50 p-4 text-sm text-violet-800">
-          Your order summary is ready. Payment integration will be enabled in
-          the next development stage.
-        </div>
       )}
 
       <div className="mt-5 flex items-center gap-2 text-xs text-base-content/60">
@@ -354,6 +349,14 @@ const BuyerCartCheckout = ({ mode = "cart", directProductId = null }) => {
                 </div>
               </article>
             ))}
+
+            {isCheckout && canContinue && (
+              <SSLCheckoutForm
+                items={items}
+                summary={summary}
+                onRefresh={refresh}
+              />
+            )}
           </section>
 
           <OrderSummary
