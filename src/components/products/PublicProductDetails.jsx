@@ -14,6 +14,8 @@ import { formatFileSize } from "@/lib/product-upload";
 
 import { formatProductPrice } from "./PublicProductCard";
 
+import ProductPurchaseActions from "./ProductPurchaseActions";
+
 const PublicProductDetails = ({ productId }) => {
   const reduceMotion = useReducedMotion();
 
@@ -111,6 +113,8 @@ const PublicProductDetails = ({ productId }) => {
       </Link>
 
       <div className="grid items-start gap-8 lg:grid-cols-2">
+        {/* Product image gallery */}
+
         <div className="min-w-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -142,6 +146,8 @@ const PublicProductDetails = ({ productId }) => {
           </div>
         </div>
 
+        {/* Product information */}
+
         <div className="space-y-5 rounded-2xl border border-base-300 bg-base-100 p-6 sm:p-8">
           <p className="text-sm font-semibold text-primary">
             {product.categoryName}
@@ -151,9 +157,19 @@ const PublicProductDetails = ({ productId }) => {
             {product.name}
           </h1>
 
+          {/* Public creator profile link */}
+
           <p className="text-sm text-slate-500">
-            Created by {product.sellerName}
+            Created by{" "}
+            <Link
+              href={`/creators/${encodeURIComponent(product.sellerId)}`}
+              className="font-semibold text-primary hover:underline"
+            >
+              {product.sellerName}
+            </Link>
           </p>
+
+          {/* Product rating */}
 
           <div className="flex items-center gap-2">
             <Star size={18} className="fill-amber-400 text-amber-400" />
@@ -167,6 +183,8 @@ const PublicProductDetails = ({ productId }) => {
 
           <p className="text-sm leading-7">{product.shortDescription}</p>
 
+          {/* Product pricing */}
+
           <div className="flex flex-wrap items-end gap-3">
             <span className="text-3xl font-extrabold text-primary">
               {formatProductPrice(product.effectivePriceInPaisa)}
@@ -178,6 +196,12 @@ const PublicProductDetails = ({ productId }) => {
               </span>
             )}
           </div>
+
+          {/* Add to Cart and Buy Now */}
+
+          <ProductPurchaseActions productId={product._id} />
+
+          {/* Digital file information */}
 
           <div className="flex items-center gap-3 rounded-xl bg-base-200 p-4">
             <FileArchive size={24} className="text-primary" />
@@ -191,6 +215,8 @@ const PublicProductDetails = ({ productId }) => {
             </div>
           </div>
 
+          {/* Product tags */}
+
           <div className="flex flex-wrap gap-2">
             {(product.tags || []).map((tag) => (
               <span
@@ -203,6 +229,8 @@ const PublicProductDetails = ({ productId }) => {
           </div>
         </div>
       </div>
+
+      {/* Full product description */}
 
       <div className="mt-8 rounded-2xl border border-base-300 bg-base-100 p-6 sm:p-8">
         <h2 className="text-xl font-bold">About this product</h2>

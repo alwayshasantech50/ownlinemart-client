@@ -18,16 +18,28 @@ export const publicApiFetch = async (path) => {
     }
 
     const serverOrigin = new URL(serverURL).origin;
-    const targetURL = new URL(path, serverURL);
+
+    const targetURL = new URL(
+        path,
+        serverURL
+    );
 
     const isPublicProductRoute =
         /^\/api\/products\/public(\/[a-fA-F0-9]{24})?$/.test(
             targetURL.pathname
         );
 
+    const isPublicCreatorRoute =
+        /^\/api\/products\/public\/creators\/[a-zA-Z0-9_-]{1,128}$/.test(
+            targetURL.pathname
+        );
+
     if (
         targetURL.origin !== serverOrigin ||
-        !isPublicProductRoute
+        (
+            !isPublicProductRoute &&
+            !isPublicCreatorRoute
+        )
     ) {
         throw new Error(
             "Invalid public API destination."
@@ -44,7 +56,9 @@ export const publicApiFetch = async (path) => {
         }
     );
 
-    const data = await response.json().catch(() => null);
+    const data = await response.json().catch(
+        () => null
+    );
 
     if (!response.ok) {
         const error = new Error(
