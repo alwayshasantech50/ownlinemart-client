@@ -1,7 +1,11 @@
-import DashboardOverview from "@/components/dashboard/DashboardOverview";
+import SellerAnalytics from "@/components/sales/SellerAnalytics";
+
+export const metadata = {
+    title: "Seller Overview | OwnlineMart Dashboard",
+};
 
 const SellerDashboardPage = () => {
-    return <DashboardOverview role="seller" />;
+    return <SellerAnalytics />;
 };
 
 export default SellerDashboardPage;
