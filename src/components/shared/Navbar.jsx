@@ -22,6 +22,10 @@ const navigation = [
     name: "Become a Seller",
     href: "/become-a-seller",
   },
+  {
+    name: "Why Choose Us",
+    href: "/why-choose-us",
+  },
 ];
 
 const Navbar = () => {
@@ -46,14 +50,14 @@ const Navbar = () => {
 
         <nav
           aria-label="Main navigation"
-          className="hidden items-center gap-8 lg:flex"
+          className="hidden items-center gap-4 lg:flex xl:gap-8"
         >
           {navigation.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
-              className={`text-sm font-semibold transition-colors ${
+              className={`whitespace-nowrap text-sm font-semibold transition-colors ${
                 isActive(item.href)
                   ? "text-primary"
                   : "text-slate-600 hover:text-primary"
