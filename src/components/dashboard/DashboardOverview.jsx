@@ -36,7 +36,7 @@ const overviewContent = {
   },
 };
 
-const DashboardOverview = async ({ role }) => {
+const DashboardOverview = async ({ role, children }) => {
   const user = await requireDashboardUser(role);
 
   const content = overviewContent[role];
@@ -78,6 +78,8 @@ const DashboardOverview = async ({ role }) => {
           </Link>
         </div>
       </div>
+
+      {children}
 
       <div className="mt-9">
         <h2 className="mb-5 text-xl font-extrabold">Quick access</h2>
