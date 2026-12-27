@@ -72,6 +72,7 @@ export const MonthlyEarningsChart = ({ monthly = [] }) => {
 
               <div className="flex h-40 items-end justify-center overflow-hidden rounded-xl bg-base-200">
                 <div
+                  data-overview-chart-bar
                   title={formatSellerMoney(item.earningsInPaisa)}
                   className="w-3/5 rounded-t-lg bg-primary transition-all duration-500"
                   style={{

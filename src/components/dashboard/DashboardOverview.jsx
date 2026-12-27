@@ -3,6 +3,8 @@ import { ArrowUpRight } from "lucide-react";
 
 import { requireDashboardUser } from "@/lib/require-dashboard-user";
 
+import DashboardOverviewMotion from "@/components/animations/DashboardOverviewMotion";
+
 import DashboardShortcuts from "./DashboardShortcuts";
 
 const overviewContent = {
@@ -40,7 +42,7 @@ const DashboardOverview = async ({ role }) => {
   const content = overviewContent[role];
 
   return (
-    <section>
+    <DashboardOverviewMotion>
       <div className="relative overflow-hidden rounded-3xl bg-[#21143f] px-7 py-10 text-white sm:px-10 sm:py-12">
         <div
           aria-hidden="true"
@@ -68,7 +70,7 @@ const DashboardOverview = async ({ role }) => {
           <Link
             href={content.actionHref}
             prefetch={false}
-            className="btn mt-7 rounded-xl border-0 bg-white font-bold text-violet-900 hover:bg-violet-100"
+            className="btn mt-7 rounded-xl border-0 bg-white font-bold text-violet-900 transition-all duration-300 hover:-translate-y-1 hover:bg-violet-100 active:translate-y-0 active:scale-95 motion-reduce:transform-none motion-reduce:transition-none"
           >
             {content.action}
 
@@ -82,7 +84,7 @@ const DashboardOverview = async ({ role }) => {
 
         <DashboardShortcuts role={role} />
       </div>
-    </section>
+    </DashboardOverviewMotion>
   );
 };
 

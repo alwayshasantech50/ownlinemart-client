@@ -48,15 +48,26 @@ const DashboardShortcuts = ({ role }) => {
             y: 0,
           }}
           transition={{
-            duration: 0.35,
-            delay: reduceMotion ? 0 : index * 0.05,
+            duration: reduceMotion ? 0 : 0.55,
+            delay: reduceMotion ? 0 : index * 0.08,
+            ease: "easeOut",
           }}
-          whileHover={reduceMotion ? undefined : { y: -4 }}
+          whileHover={
+            reduceMotion
+              ? undefined
+              : {
+                  y: -4,
+                  transition: {
+                    duration: 0.25,
+                    delay: 0,
+                  },
+                }
+          }
         >
           <Link
             href={link.href}
             prefetch={false}
-            className="group flex h-full flex-col rounded-3xl border border-base-300 bg-base-100 p-6 transition-shadow hover:shadow-md"
+            className="group flex h-full flex-col rounded-3xl border border-base-300 bg-base-100 p-6 transition-all duration-200 hover:border-primary/30 hover:shadow-md active:bg-primary/5 motion-safe:active:scale-[0.98] motion-reduce:transition-none"
           >
             <span
               className={`flex size-13 items-center justify-center rounded-2xl ${
@@ -76,7 +87,7 @@ const DashboardShortcuts = ({ role }) => {
               Open section
               <ArrowUpRight
                 size={19}
-                className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none"
+                className="transition-transform duration-200 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5 motion-reduce:transition-none"
               />
             </div>
           </Link>

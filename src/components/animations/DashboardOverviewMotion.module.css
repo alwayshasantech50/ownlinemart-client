@@ -1,0 +1,84 @@
+.overview> :not([data-overview-grid]),
+.overview [data-overview-grid]>* {
+    animation: overviewEntrance 0.55s ease-out backwards;
+}
+
+.overview> :nth-child(2),
+.overview [data-overview-grid]> :nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+.overview> :nth-child(3),
+.overview [data-overview-grid]> :nth-child(3) {
+    animation-delay: 0.16s;
+}
+
+.overview> :nth-child(4),
+.overview [data-overview-grid]> :nth-child(4) {
+    animation-delay: 0.24s;
+}
+
+.overview> :nth-child(5),
+.overview [data-overview-grid]> :nth-child(5) {
+    animation-delay: 0.32s;
+}
+
+.overview> :nth-child(n + 6),
+.overview [data-overview-grid]> :nth-child(n + 6) {
+    animation-delay: 0.40s;
+}
+
+.overview [data-overview-grid]>* {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.overview [data-overview-chart-bar] {
+    transform-origin: bottom;
+    animation: chartEntrance 0.8s ease-out 0.35s backwards;
+}
+
+@keyframes overviewEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes chartEntrance {
+    from {
+        transform: scaleY(0);
+    }
+
+    to {
+        transform: scaleY(1);
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .overview [data-overview-grid]>*:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+}
+
+.overview [data-overview-grid]>*:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .overview>*,
+    .overview [data-overview-grid]>*,
+    .overview [data-overview-chart-bar] {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}

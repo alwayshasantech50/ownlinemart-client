@@ -23,6 +23,8 @@ import {
   SalesTable,
 } from "./SellerSalesUI";
 
+import DashboardOverviewMotion from "@/components/animations/DashboardOverviewMotion";
+
 const SellerAnalytics = ({ mode = "overview" }) => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -101,26 +103,32 @@ const SellerAnalytics = ({ mode = "overview" }) => {
       label: "Approved",
       value: products.approved,
       style: "bg-success/10 text-success",
+      rowStyle: "hover:bg-success/10 active:bg-success/20",
     },
     {
       label: "Pending",
       value: products.pending,
       style: "bg-warning/10 text-warning",
+      rowStyle: "hover:bg-warning/10 active:bg-warning/20",
     },
     {
       label: "Rejected",
       value: products.rejected,
       style: "bg-error/10 text-error",
+      rowStyle: "hover:bg-error/10 active:bg-error/20",
     },
     {
       label: "Archived",
       value: products.archived,
       style: "bg-base-300 text-base-content/70",
+      rowStyle: "hover:bg-base-300/70 active:bg-base-300",
     },
   ];
 
+  const DashboardContainer = isEarnings ? "div" : DashboardOverviewMotion;
+
   return (
-    <div className="space-y-6">
+    <DashboardContainer className="space-y-6">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold sm:text-3xl">
@@ -145,7 +153,10 @@ const SellerAnalytics = ({ mode = "overview" }) => {
       </header>
 
       {isEarnings ? (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div
+          data-overview-grid
+          className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+        >
           <SalesStatCard
             title="Gross revenue"
             value={formatSellerMoney(summary.grossInPaisa)}
@@ -174,7 +185,10 @@ const SellerAnalytics = ({ mode = "overview" }) => {
           />
         </div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div
+          data-overview-grid
+          className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+        >
           <SalesStatCard
             title="Total earnings"
             value={formatSellerMoney(summary.earningsInPaisa)}
@@ -232,7 +246,7 @@ const SellerAnalytics = ({ mode = "overview" }) => {
               {productStatuses.map((item) => (
                 <div
                   key={item.label}
-                  className="flex items-center justify-between rounded-xl bg-base-200 p-4"
+                  className={`flex items-center justify-between rounded-xl bg-base-200 p-4 transition-colors duration-300 ${item.rowStyle}`}
                 >
                   <span className="font-medium">{item.label}</span>
 
@@ -303,8 +317,7 @@ const SellerAnalytics = ({ mode = "overview" }) => {
 
         <SalesTable sales={recentSales} />
       </section>
-    </div>
+    </DashboardContainer>
   );
 };
-
 export default SellerAnalytics;
