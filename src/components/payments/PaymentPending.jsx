@@ -13,6 +13,7 @@ import {
   AlertTriangle,
   RefreshCw,
   CreditCard,
+  ShoppingBag,
 } from "lucide-react";
 
 import toast from "react-hot-toast";
@@ -30,7 +31,8 @@ const getPresentation = (order, paymentStatus) => {
     return {
       icon: CheckCircle,
       title: "Payment successful!",
-      message: "Your payment has been verified successfully.",
+      message:
+        "Your payment has been verified successfully. Your purchased files are now available in My Purchases.",
       style: "bg-emerald-100 text-emerald-600",
       terminal: true,
     };
@@ -274,6 +276,9 @@ const PaymentPending = ({ orderId }) => {
 
   const StatusIcon = presentation.icon;
 
+  const isVerifiedPurchase =
+    order.status === "paid" && paymentStatus === "verified";
+
   const canResume =
     order.status === "pending" &&
     order.activeCheckout === true &&
@@ -358,6 +363,16 @@ const PaymentPending = ({ orderId }) => {
         )}
 
         <div className="mt-7 space-y-3">
+          {isVerifiedPurchase && (
+            <Link
+              href="/dashboard/buyer/purchases"
+              className="btn btn-primary w-full"
+            >
+              <ShoppingBag size={18} />
+              Go to My Purchases
+            </Link>
+          )}
+
           {!presentation.terminal && (
             <button
               type="button"
