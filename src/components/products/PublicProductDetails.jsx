@@ -16,6 +16,8 @@ import { formatProductPrice } from "./PublicProductCard";
 
 import ProductPurchaseActions from "./ProductPurchaseActions";
 
+import ReviewFeed from "@/components/reviews/ReviewFeed";
+
 const PublicProductDetails = ({ productId }) => {
   const reduceMotion = useReducedMotion();
 
@@ -234,6 +236,8 @@ const PublicProductDetails = ({ productId }) => {
 
       <div className="mt-8 rounded-2xl border border-base-300 bg-base-100 p-6 sm:p-8">
         <h2 className="text-xl font-bold">About this product</h2>
+
+        <ReviewFeed key={productId} mode="public" productId={productId} />
 
         <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-8">
           {product.description}

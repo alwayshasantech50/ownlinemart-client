@@ -14,6 +14,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ShieldCheck,
+  Star,
 } from "lucide-react";
 
 import toast from "react-hot-toast";
@@ -137,6 +138,13 @@ const PurchaseCard = ({ purchase, downloading, onDownload }) => {
                 ? "Download file"
                 : "File unavailable"}
           </button>
+          <Link
+            href={`/dashboard/buyer/reviews/write/${purchase.orderId}/${purchase.productId}`}
+            className="btn btn-outline btn-primary mt-3 w-full"
+          >
+            <Star size={18} />
+            Write or edit review
+          </Link>
         </div>
       </div>
     </article>
