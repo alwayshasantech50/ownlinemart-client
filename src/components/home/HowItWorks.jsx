@@ -1,4 +1,6 @@
-import { Search, CreditCard, Download } from "lucide-react";
+import Link from "next/link";
+
+import { Search, CreditCard, Download, ArrowUpRight } from "lucide-react";
 
 import Reveal from "@/components/animations/Reveal";
 
@@ -23,11 +25,13 @@ const steps = [
   },
 ];
 
-const HowItWorks = () => {
+const HowItWorks = ({ dedicated = false }) => {
   return (
     <section className="site-container py-16 sm:py-24">
       <Reveal className="mx-auto max-w-2xl text-center">
-        <p className="text-sm font-semibold text-primary">How it works</p>
+        <p className="text-sm font-semibold text-primary">
+          {dedicated ? "For buyers" : "How it works"}
+        </p>
 
         <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
           From inspiration to creation.
@@ -45,12 +49,18 @@ const HowItWorks = () => {
           return (
             <li key={step.title}>
               <Reveal delay={index * 0.12} className="h-full">
-                <article className="h-full rounded-3xl border border-base-300 bg-white p-7 text-center transition-shadow hover:shadow-lg">
+                <article
+                  className={`group h-full rounded-3xl border border-base-300 bg-white p-7 text-center transition-shadow hover:shadow-lg ${
+                    dedicated
+                      ? "transition-colors hover:border-primary/30 hover:bg-violet-50/50"
+                      : ""
+                  }`}
+                >
                   <p className="text-sm font-semibold text-primary">
                     Step {index + 1}
                   </p>
 
-                  <span className="mx-auto mt-6 flex size-16 items-center justify-center rounded-2xl bg-violet-100 text-primary">
+                  <span className="mx-auto mt-6 flex size-16 items-center justify-center rounded-2xl bg-violet-100 text-primary transition-transform duration-300 group-hover:scale-110 motion-reduce:transform-none">
                     <Icon size={30} aria-hidden="true" />
                   </span>
 
@@ -65,6 +75,18 @@ const HowItWorks = () => {
           );
         })}
       </ol>
+
+      {dedicated && (
+        <Reveal delay={0.15} className="mt-10 text-center">
+          <Link
+            href="/explore-products"
+            className="btn btn-primary rounded-xl px-7"
+          >
+            Explore Products
+            <ArrowUpRight size={18} />
+          </Link>
+        </Reveal>
+      )}
     </section>
   );
 };

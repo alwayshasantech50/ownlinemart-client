@@ -26,8 +26,11 @@ const navigation = [
     name: "Why Choose Us",
     href: "/why-choose-us",
   },
+  {
+    name: "How It Works",
+    href: "/how-it-works",
+  },
 ];
-
 const Navbar = () => {
   const pathname = usePathname();
 
