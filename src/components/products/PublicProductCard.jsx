@@ -6,6 +6,10 @@ import { motion, useReducedMotion } from "motion/react";
 
 import { ArrowUpRight, Star } from "lucide-react";
 
+import WishlistButton from "@/components/wishlist/WishlistButton";
+
+import CompareButton from "@/components/comparison/CompareButton";
+
 export const formatProductPrice = (paisa) =>
   `৳${(Number(paisa || 0) / 100).toLocaleString("en-BD", {
     maximumFractionDigits: 2,
@@ -37,7 +41,11 @@ const PublicProductCard = ({ product }) => {
           loading="lazy"
           className="h-full w-full object-cover"
         />
+        <div className="absolute right-3 top-3 z-10 flex items-center gap-2">
+          <CompareButton productId={product._id} compact />
 
+          <WishlistButton productId={product._id} />
+        </div>
         {hasDiscount && (
           <span className="absolute left-3 top-3 rounded-full bg-emerald-600 px-3 py-1 text-xs font-semibold text-white">
             {discountPercentage}% off

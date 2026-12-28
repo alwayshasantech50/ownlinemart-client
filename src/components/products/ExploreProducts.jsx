@@ -22,6 +22,8 @@ import PublicProductCard from "./PublicProductCard";
 
 import AIProductFinder from "./AIProductFinder";
 
+import RecentlyViewedProducts from "./RecentlyViewedProducts";
+
 const sortOptions = [
   { value: "recent", label: "Recently added" },
   { value: "price-asc", label: "Price: Low to High" },
@@ -427,6 +429,7 @@ const ExploreProducts = () => {
             </>
           )}
         </div>
+        <RecentlyViewedProducts className="mt-12" />
       </div>
     </section>
   );

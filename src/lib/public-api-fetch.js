@@ -34,11 +34,17 @@ export const publicApiFetch = async (path) => {
             targetURL.pathname
         );
 
+    const isPublicReviewRoute =
+        /^\/api\/reviews\/public\/[a-fA-F0-9]{24}$/.test(
+            targetURL.pathname
+        );
+
     if (
         targetURL.origin !== serverOrigin ||
         (
             !isPublicProductRoute &&
-            !isPublicCreatorRoute
+            !isPublicCreatorRoute &&
+            !isPublicReviewRoute
         )
     ) {
         throw new Error(

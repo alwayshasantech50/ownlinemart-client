@@ -18,6 +18,14 @@ import ProductPurchaseActions from "./ProductPurchaseActions";
 
 import ReviewFeed from "@/components/reviews/ReviewFeed";
 
+import WishlistButton from "@/components/wishlist/WishlistButton";
+
+import CompareButton from "@/components/comparison/CompareButton";
+
+import { recordRecentlyViewedProduct } from "@/lib/recently-viewed";
+
+import RecentlyViewedProducts from "./RecentlyViewedProducts";
+
 const PublicProductDetails = ({ productId }) => {
   const reduceMotion = useReducedMotion();
 
@@ -39,7 +47,16 @@ const PublicProductDetails = ({ productId }) => {
         const data = await publicApiFetch(`/api/products/public/${productId}`);
 
         if (!ignore) {
+          if (
+            !data.product ||
+            data.product._id !== String(productId).toLowerCase()
+          ) {
+            throw new Error("Invalid product response.");
+          }
+
           setProduct(data.product);
+
+          recordRecentlyViewedProduct(data.product._id);
         }
       } catch (error) {
         if (!ignore) {
@@ -151,9 +168,17 @@ const PublicProductDetails = ({ productId }) => {
         {/* Product information */}
 
         <div className="space-y-5 rounded-2xl border border-base-300 bg-base-100 p-6 sm:p-8">
-          <p className="text-sm font-semibold text-primary">
-            {product.categoryName}
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm font-semibold text-primary">
+              {product.categoryName}
+            </p>
+
+            <div className="flex items-center gap-2">
+              <CompareButton productId={product._id} />
+
+              <WishlistButton productId={product._id} />
+            </div>
+          </div>
 
           <h1 className="break-words text-3xl font-extrabold sm:text-4xl">
             {product.name}
@@ -248,6 +273,11 @@ const PublicProductDetails = ({ productId }) => {
           {new Date(product.updatedAt).toLocaleDateString("en-GB")}
         </p>
       </div>
+      
+      <RecentlyViewedProducts
+        excludeProductId={product._id}
+        className="mt-12"
+      />
     </motion.section>
   );
 };

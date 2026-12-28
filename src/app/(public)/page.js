@@ -12,16 +12,18 @@ import HomeMarketplaceContent, {
   HomeMarketplaceLoading,
 } from "@/components/home/HomeMarketplaceContent";
 
+import RecentlyViewedProducts from "@/components/products/RecentlyViewedProducts";
+
 const HomePage = () => {
   return (
     <>
       <BrandIntro />
 
-      <Suspense
-        fallback={<HomeMarketplaceLoading />}
-      >
+      <Suspense fallback={<HomeMarketplaceLoading />}>
         <HomeMarketplaceContent />
       </Suspense>
+
+      <RecentlyViewedProducts className="site-container py-12 sm:py-16" />
 
       <WhyChooseUs />
 
