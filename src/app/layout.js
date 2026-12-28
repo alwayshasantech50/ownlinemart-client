@@ -6,7 +6,7 @@ import {
   WishlistProvider,
 } from "@/components/providers/WishlistProvider";
 
-import CompareTray from "@/components/comparison/CompareTray";
+import FloatingMarketplaceTools from "@/components/support/FloatingMarketplaceTools";
 
 export const metadata = {
   title: {
@@ -25,7 +25,7 @@ const RootLayout = ({ children }) => {
         <WishlistProvider>
           {children}
 
-          <CompareTray />
+          <FloatingMarketplaceTools />
         </WishlistProvider>
 
         <ToastProvider />

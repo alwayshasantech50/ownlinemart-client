@@ -63,7 +63,7 @@ const CompareTray = () => {
           transition={{
             duration: reduceMotion ? 0 : 0.25,
           }}
-          className="fixed inset-x-4 bottom-4 z-30 flex flex-wrap items-center gap-3 rounded-2xl border border-violet-200 bg-base-100 p-4 shadow-xl sm:inset-x-auto sm:bottom-6 sm:right-6"
+          className="fixed inset-x-4 bottom-32 z-30 flex flex-wrap items-center gap-3 rounded-2xl border border-violet-200 bg-base-100 p-4 shadow-xl sm:inset-x-auto sm:bottom-32 sm:right-6"
         >
           <span className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
             <GitCompare size={23} />
