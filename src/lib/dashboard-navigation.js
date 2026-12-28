@@ -157,7 +157,7 @@ export const dashboardNavigation = {
             "payments",
             "Payments",
             "payments",
-            "Review verified payment transactions."
+            "Monitor payment transactions and verification statuses."
         ),
         createLink(
             "admin",
