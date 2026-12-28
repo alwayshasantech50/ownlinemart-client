@@ -63,7 +63,16 @@ const getErrorStatus = (error) => {
 export const WishlistProvider = ({ children }) => {
   const { data: session, isPending: sessionPending } = authClient.useSession();
 
-  const buyerId = session?.user?.id || null;
+  const account = session?.user;
+
+  const accountId = account?.id || null;
+
+  // Only active buyer accounts can access wishlists.
+
+  const isActiveBuyer =
+    account?.role === "buyer" && account?.accountStatus === "active";
+
+  const buyerId = !sessionPending && isActiveBuyer ? accountId : null;
 
   const [snapshot, setSnapshot] = useState(null);
 
@@ -73,17 +82,26 @@ export const WishlistProvider = ({ children }) => {
 
   const mutationRef = useRef(null);
 
-  const current = snapshot?.ownerId === buyerId ? snapshot : null;
+  // Prevent wishlist information from being shared
+  // between different accounts.
+
+  const current = buyerId && snapshot?.ownerId === buyerId ? snapshot : null;
 
   const status = sessionPending
     ? "loading"
-    : !buyerId
+    : !accountId
       ? "guest"
-      : current?.status || "loading";
+      : !buyerId
+        ? "forbidden"
+        : current?.status || "loading";
 
-  const pendingId = pending?.ownerId === buyerId ? pending.productId : null;
+  const pendingId =
+    buyerId && pending?.ownerId === buyerId ? pending.productId : null;
 
   useEffect(() => {
+    // Do not request wishlist data for guests,
+    // sellers, administrators or restricted buyers.
+
     if (!buyerId || sessionPending) return;
 
     const controller = new AbortController();
@@ -124,16 +142,18 @@ export const WishlistProvider = ({ children }) => {
   }, [buyerId, sessionPending, reload]);
 
   const refresh = useCallback(() => {
-    if (mutationRef.current) return;
+    if (!buyerId || sessionPending || mutationRef.current) {
+      return;
+    }
 
     setSnapshot(null);
 
     setReload((previous) => previous + 1);
-  }, []);
+  }, [buyerId, sessionPending]);
 
   const setSaved = async (productId, shouldSave) => {
-    if (status !== "ready") {
-      throw new Error("Your wishlist is not ready.");
+    if (!buyerId || status !== "ready") {
+      throw new Error("Your wishlist is not available.");
     }
 
     if (mutationRef.current) {
