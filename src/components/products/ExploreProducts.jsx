@@ -20,6 +20,8 @@ import { publicApiFetch } from "@/lib/public-api-fetch";
 
 import PublicProductCard from "./PublicProductCard";
 
+import AIProductFinder from "./AIProductFinder";
+
 const sortOptions = [
   { value: "recent", label: "Recently added" },
   { value: "price-asc", label: "Price: Low to High" },
@@ -181,6 +183,14 @@ const ExploreProducts = () => {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <AIProductFinder
+          returnTo={
+            queryString
+              ? `/explore-products?${queryString}`
+              : "/explore-products"
+          }
+        />
+
         <form
           key={`${queryString}-${categories.length}`}
           onSubmit={handleFilters}
