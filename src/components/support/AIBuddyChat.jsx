@@ -20,6 +20,7 @@ const suggestedQuestions = [
   "How can I become a seller?",
   "How does the AI Product Finder work?",
   "How was this website built?",
+  "How do I add or update my profile photo?",
 ];
 
 const welcomeMessage = {
