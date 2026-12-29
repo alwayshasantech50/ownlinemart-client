@@ -6,10 +6,15 @@ OwnlineMart is a full-stack, multi-vendor digital product marketplace that conne
 
 The platform enables buyers to discover, compare, purchase and securely download digital products while providing sellers with product management, sales analytics and earnings tracking tools.
 
-## Live Website
+## Live Links
 
-- Client: Pending deployment
-- Server API: Pending deployment
+- [Live Website](https://ownlinemart-client.vercel.app)
+- [Live Server](https://ownlinemart-server.vercel.app)
+
+## GitHub Repositories
+
+- [Client Repository](https://github.com/alwayshasantech50/ownlinemart-client)
+- [Server Repository](https://github.com/alwayshasantech50/ownlinemart-server)
 
 ## Key Features
 
