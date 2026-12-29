@@ -10,6 +10,8 @@ import MarketplaceStats from "./MarketplaceStats";
 
 import HomeMarketplaceError from "./HomeMarketplaceError";
 
+import HomeCustomerReviews from "./HomeCustomerReviews";
+
 export const HomeMarketplaceLoading = () => {
   return (
     <section
@@ -21,8 +23,8 @@ export const HomeMarketplaceLoading = () => {
 
       <div className="mt-4 skeleton h-5 w-80 max-w-full" />
 
-      <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {[1, 2, 3, 4].map((item) => (
+      <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {[1, 2, 3, 4, 5, 6].map((item) => (
           <div key={item} className="rounded-2xl border border-base-300 p-4">
             <div className="skeleton aspect-[3/2] w-full" />
 
@@ -57,6 +59,7 @@ const HomeMarketplaceContent = async () => {
         title="Featured products."
         description="Discover standout digital resources from our marketplace."
         products={data.featuredProducts}
+        featuredLayout
         alternate
       />
 
@@ -77,6 +80,8 @@ const HomeMarketplaceContent = async () => {
       />
 
       <FeaturedCreators creators={data.featuredCreators} />
+
+      <HomeCustomerReviews reviews={data.customerReviews || []} />
     </>
   );
 };

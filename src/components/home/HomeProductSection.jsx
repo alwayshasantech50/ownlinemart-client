@@ -15,6 +15,7 @@ const HomeProductSection = ({
   href = "/explore-products",
   emptyMessage = "No products are currently available.",
   alternate = false,
+  featuredLayout = false,
 }) => {
   const reduceMotion = useReducedMotion();
 
@@ -46,7 +47,13 @@ const HomeProductSection = ({
             <p className="mt-4 text-sm text-base-content/60">{emptyMessage}</p>
           </div>
         ) : (
-          <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div
+            className={
+              featuredLayout
+                ? "mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+                : "mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+            }
+          >
             {products.map((product, index) => (
               <motion.div
                 key={product._id}

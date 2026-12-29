@@ -35,7 +35,8 @@ export const getMarketplaceHome = async () => {
         !Array.isArray(data.featuredProducts) ||
         !Array.isArray(data.bestSellingProducts) ||
         !Array.isArray(data.latestProducts) ||
-        !Array.isArray(data.featuredCreators)
+        !Array.isArray(data.featuredCreators) ||
+        !Array.isArray(data.customerReviews)
     ) {
         throw new Error(
             "Invalid marketplace response."
